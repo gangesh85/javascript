@@ -1,0 +1,1 @@
+export {add, multiply} from './namedExport.js';
