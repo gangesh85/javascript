@@ -12,13 +12,17 @@
 function debounce(func, delay) {
   let time;
   return function (...arg) {
+    const later = () => {
+      clearTimieout(time);
+      func.apply(this, arg);
+    };
     clearTimeout(time);
-    time = setTimeout(() => func.apply(this, arg), delay);
+    time = setTimeout(later, delay);
   };
 }
 
 const betterFunction = debounce((a, b, c) => {
-  console.log(a+b+c);
+  console.log(a + b + c);
 }, 200);
 
 // Simulating rapid calls
